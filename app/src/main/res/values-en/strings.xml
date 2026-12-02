@@ -592,6 +592,7 @@
     <string name="vk_account_relogin">Sign in again</string>
     <string name="vk_account_logout">Sign out</string>
     <string name="vk_login_title">Sign in to VK</string>
+    <string name="vk_login_reload">Reload page</string>
     <string name="vk_login_subtitle">Prefer a spare account: VK may block it</string>
     <string name="error_vk_anon_blocked">VK disabled anonymous call join. Sign in to VK: Settings → VK account</string>
     <string name="error_vk_cookie_rejected">The VK session is no longer valid. Sign in again: Settings → VK account</string>

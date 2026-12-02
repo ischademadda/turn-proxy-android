@@ -623,6 +623,7 @@
     <string name="vk_account_relogin">Войти заново</string>
     <string name="vk_account_logout">Выйти</string>
     <string name="vk_login_title">Вход в VK</string>
+    <string name="vk_login_reload">Обновить страницу</string>
     <string name="vk_login_subtitle">Лучше второй аккаунт: VK может его заблокировать</string>
     <string name="error_vk_anon_blocked">VK закрыл анонимный вход в звонки. Войдите в аккаунт VK: Настройки → Аккаунт VK</string>
     <string name="error_vk_cookie_rejected">Сессия VK больше не действует. Войдите заново: Настройки → Аккаунт VK</string>
