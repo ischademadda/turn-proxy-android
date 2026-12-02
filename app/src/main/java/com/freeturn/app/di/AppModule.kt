@@ -1,6 +1,7 @@
 package com.freeturn.app.di
 
 import com.freeturn.app.data.AppPreferences
+import com.freeturn.app.data.VkAccountStore
 import com.freeturn.app.domain.backup.BackupManager
 import com.freeturn.app.domain.update.AppUpdater
 import com.freeturn.app.domain.share.LinkImportBus
@@ -32,6 +33,7 @@ import java.io.File
 
 val appModule = module {
     single { AppPreferences(androidContext()) }
+    single { VkAccountStore(androidContext()) }
     single { ProxyStore() }
     single { PingMeter(androidContext()) }
     single { ProxyLog(File(androidContext().filesDir, "logs")) }

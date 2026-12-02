@@ -583,4 +583,16 @@
     <string name="v5_setup_notice_title">Upgrading to FreeTurn 5</string>
     <string name="v5_setup_notice_message">Version 5 is not compatible with your previous setup: the servers and connection profiles you added will not work and have to be set up from scratch.\n\nAdd your server again or import a new connection link in the Connection (+) tab, then review your VPN and split tunneling settings.\n\nThis message is shown once.</string>
     <string name="v5_setup_notice_confirm">Got it</string>
+
+    <!-- VK account: signed-in call join (VK disabled anonymous join, 9005) -->
+    <string name="vk_account">VK account</string>
+    <string name="vk_account_logged_in">Signed in: calls are joined with this account</string>
+    <string name="vk_account_logged_out">Not signed in. VK disabled anonymous join, Relay won\'t connect without an account</string>
+    <string name="vk_account_dialog_text">The app joins VK calls with this account. Sign in again if the session expired or to switch accounts. After signing out, joining becomes anonymous again, which VK currently blocks.</string>
+    <string name="vk_account_relogin">Sign in again</string>
+    <string name="vk_account_logout">Sign out</string>
+    <string name="vk_login_title">Sign in to VK</string>
+    <string name="vk_login_subtitle">Prefer a spare account: VK may block it</string>
+    <string name="error_vk_anon_blocked">VK disabled anonymous call join. Sign in to VK: Settings → VK account</string>
+    <string name="error_vk_cookie_rejected">The VK session is no longer valid. Sign in again: Settings → VK account</string>
 </resources>

@@ -6,6 +6,8 @@ import com.freeturn.app.data.config.Socks5Config
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.freeturn.app.data.AppPreferences
+import com.freeturn.app.data.VkAccount
+import com.freeturn.app.data.VkAccountStore
 import com.freeturn.app.domain.UpdateState
 import com.freeturn.app.domain.update.AppUpdater
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +27,8 @@ import kotlinx.coroutines.launch
  */
 class SettingsViewModel(
     private val prefs: AppPreferences,
-    private val appUpdater: AppUpdater
+    private val appUpdater: AppUpdater,
+    private val vkAccountStore: VkAccountStore,
 ) : ViewModel() {
 
     // Стартовые значения - те же, что дефолты AppPreferences: иначе тумблер моргает
@@ -50,6 +53,17 @@ class SettingsViewModel(
     val suppressTgPrompt: StateFlow<Boolean> = prefs.suppressTgPromptFlow.state(false)
 
     val updateState: StateFlow<UpdateState> = appUpdater.state
+
+    /** Аккаунт VK для авторизованного входа в звонок; null - не выполнен. */
+    val vkAccount: StateFlow<VkAccount?> = vkAccountStore.accountFlow.state(null)
+
+    fun saveVkSession(cookieHeader: String) {
+        viewModelScope.launch { vkAccountStore.save(cookieHeader) }
+    }
+
+    fun logoutVk() {
+        viewModelScope.launch { vkAccountStore.clear() }
+    }
 
     private val _showV5SetupNotice = MutableStateFlow(false)
     val showV5SetupNotice: StateFlow<Boolean> = _showV5SetupNotice.asStateFlow()

@@ -336,7 +336,12 @@ private fun StatusLabel(status: ProxyStatus, reducedMotion: Boolean) {
             if (status.tunnelUp) R.string.tunnel_active else R.string.proxy_active
         )
         ProxyPhase.Starting, ProxyPhase.Connecting -> stringResource(R.string.proxy_connecting)
-        ProxyPhase.Error -> status.error.ifBlank { stringResource(R.string.notif_proxy_connect_error) }
+        ProxyPhase.Error -> when {
+            // Ядро отдаёт машинные коды - даём понятную подсказку, куда идти.
+            "VK_COOKIE_REJECTED" in status.error -> stringResource(R.string.error_vk_cookie_rejected)
+            "ANON_BLOCKED" in status.error -> stringResource(R.string.error_vk_anon_blocked)
+            else -> status.error.ifBlank { stringResource(R.string.notif_proxy_connect_error) }
+        }
         ProxyPhase.Captcha -> stringResource(R.string.proxy_captcha_required)
         ProxyPhase.Idle -> stringResource(R.string.proxy_press_to_start)
     }

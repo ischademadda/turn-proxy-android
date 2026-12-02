@@ -14,7 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -22,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.freeturn.app.service.ExternalControl
 import androidx.compose.ui.Alignment
@@ -43,12 +48,23 @@ import com.freeturn.app.ui.theme.Spacing
 /** Корневой экран настроек (нижнее меню): серверы, приложение, продвинутые, о проекте. */
 @Composable
 fun SettingsScreen(
+    vkLoggedIn: Boolean,
     onOpenServers: () -> Unit,
     onOpenApp: () -> Unit,
     onOpenAdvanced: () -> Unit,
-    onOpenAbout: () -> Unit
+    onOpenAbout: () -> Unit,
+    onVkLogin: () -> Unit,
+    onVkLogout: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var showVkDialog by remember { mutableStateOf(false) }
+    if (showVkDialog) {
+        VkAccountDialog(
+            onRelogin = { showVkDialog = false; onVkLogin() },
+            onLogout = { showVkDialog = false; onVkLogout() },
+            onDismiss = { showVkDialog = false }
+        )
+    }
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -74,6 +90,20 @@ fun SettingsScreen(
                     .padding(horizontal = Spacing.lg, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.lg)
             ) {
+                SettingsGroup {
+                    SettingsGroupItem(0, 1) {
+                        SettingsEntryRow(
+                            iconRes = R.drawable.person_24px,
+                            title = stringResource(R.string.vk_account),
+                            subtitle = stringResource(
+                                if (vkLoggedIn) R.string.vk_account_logged_in
+                                else R.string.vk_account_logged_out
+                            ),
+                            onClick = { if (vkLoggedIn) showVkDialog = true else onVkLogin() }
+                        )
+                    }
+                }
+
                 SettingsGroup {
                     SettingsGroupItem(0, 4) {
                         SettingsEntryRow(
@@ -111,6 +141,29 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/** Аккаунт VK уже подключён: войти заново (другой аккаунт / протухшая сессия) или выйти. */
+@Composable
+private fun VkAccountDialog(
+    onRelogin: () -> Unit,
+    onLogout: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.vk_account)) },
+        text = { Text(stringResource(R.string.vk_account_dialog_text)) },
+        confirmButton = {
+            TextButton(onClick = onRelogin) { Text(stringResource(R.string.vk_account_relogin)) }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onLogout,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+            ) { Text(stringResource(R.string.vk_account_logout)) }
+        }
+    )
 }
 
 /** "Продвинутые": переключатель "Режим отладки" ([SettingsViewModel.nerdMode]). */

@@ -5,6 +5,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.freeturn.app.ui.screens.vkauth.VkLoginScreen
 import com.freeturn.app.ui.screens.clientsetup.ClientSetupScreen
 import com.freeturn.app.ui.screens.connectionmode.ConnectionModeScreen
 import com.freeturn.app.ui.screens.servermanagement.ServerManagementScreen
@@ -31,11 +34,25 @@ internal fun NavGraphBuilder.settingsGraph(
 ) {
     navigation<SettingsGraph>(startDestination = Settings) {
         composable<Settings> {
+            val vkAccount by settingsViewModel.vkAccount.collectAsStateWithLifecycle()
             SettingsScreen(
+                vkLoggedIn = vkAccount != null,
                 onOpenServers = { navController.navigate(ServersList) },
                 onOpenApp = { navController.navigate(AppSettings) },
                 onOpenAdvanced = { navController.navigate(Advanced) },
-                onOpenAbout = { navController.navigate(About) }
+                onOpenAbout = { navController.navigate(About) },
+                onVkLogin = { navController.navigate(VkLogin) },
+                onVkLogout = settingsViewModel::logoutVk,
+            )
+        }
+
+        composable<VkLogin> {
+            VkLoginScreen(
+                onLoggedIn = { cookie ->
+                    settingsViewModel.saveVkSession(cookie)
+                    navController.popBackStack()
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 

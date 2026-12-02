@@ -40,6 +40,17 @@ class CoreConfigJsonTest {
         Json.parseToJsonElement(cfg.toCoreJson(srv, carrierDns)).jsonObject
 
     @Test
+    fun vkCookieGoesOnlyToRelay() {
+        fun vk(cfg: ClientConfig, cookie: String?) =
+            Json.parseToJsonElement(cfg.toCoreJson(ServerOpts(), vkCookie = cookie)).jsonObject["vk"]!!.jsonObject
+        assertEquals("remixsid=A; p=B", vk(base, "remixsid=A; p=B")["cookie"]!!.jsonPrimitive.content)
+        // Без входа поле опускается: старое ядро со строгим декодером его не знает.
+        assertFalse(vk(base, null).containsKey("cookie"))
+        assertFalse(vk(base, "  ").containsKey("cookie"))
+        assertFalse(vk(base.copy(provider = Provider.DIRECT), "remixsid=A; p=B").containsKey("cookie"))
+    }
+
+    @Test
     fun mapsFlatFields() {
         val o = parse(base)
         assertEquals("1.2.3.4:56000", o["peer"]!!.jsonPrimitive.content)

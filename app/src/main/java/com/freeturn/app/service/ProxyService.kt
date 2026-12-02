@@ -25,6 +25,7 @@ import com.freeturn.app.data.config.ClientConfig
 import com.freeturn.app.data.config.Provider
 import com.freeturn.app.data.config.coreDnsServers
 import com.freeturn.app.data.config.toCoreJson
+import com.freeturn.app.data.VkAccountStore
 import com.freeturn.app.data.server.ServerOpts
 import com.freeturn.app.domain.proxy.LogLevel
 import com.freeturn.app.domain.proxy.ProxyEngine
@@ -55,6 +56,7 @@ import org.koin.android.ext.android.inject
 class ProxyService : VpnService() {
 
     private val prefs: AppPreferences by inject()
+    private val vkAccount: VkAccountStore by inject()
     private val engine: ProxyEngine by inject()
     private val store: ProxyStore by inject()
     private val log: ProxyLog by inject()
@@ -332,6 +334,7 @@ class ProxyService : VpnService() {
         carrierDns = if (cfg.useCarrierDns) network.physicalDnsServers() else null,
         ownClientId = prefs.ownClientId(),
         advancedCaptchaEnabled = prefs.advancedCaptchaFlow.first(),
+        vkCookie = vkAccount.cookie(),
     )
 
     private fun onNetworkHandover() {

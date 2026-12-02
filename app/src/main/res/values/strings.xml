@@ -614,4 +614,16 @@
     <string name="v5_setup_notice_title">Переход на FreeTurn 5</string>
     <string name="v5_setup_notice_message">Версия 5 несовместима с прежними настройками: добавленные серверы и профили подключения работать не будут, их придётся настроить с нуля.\n\nЗаново добавьте сервер или импортируйте новую ссылку подключения на вкладке \"Соединение\" (+), затем проверьте параметры VPN и раздельного туннелирования.\n\nЭто сообщение показывается один раз.</string>
     <string name="v5_setup_notice_confirm">Понятно</string>
+
+    <!-- Аккаунт VK: авторизованный вход в звонок (анонимный VK закрыл, 9005) -->
+    <string name="vk_account">Аккаунт VK</string>
+    <string name="vk_account_logged_in">Вход выполнен: в звонки заходим через аккаунт</string>
+    <string name="vk_account_logged_out">Не выполнен. VK закрыл анонимный вход, без аккаунта Relay не подключится</string>
+    <string name="vk_account_dialog_text">Через этот аккаунт приложение заходит в звонки VK. Войдите заново, если сессия истекла или нужен другой аккаунт. После выхода вход снова станет анонимным, а его VK сейчас блокирует.</string>
+    <string name="vk_account_relogin">Войти заново</string>
+    <string name="vk_account_logout">Выйти</string>
+    <string name="vk_login_title">Вход в VK</string>
+    <string name="vk_login_subtitle">Лучше второй аккаунт: VK может его заблокировать</string>
+    <string name="error_vk_anon_blocked">VK закрыл анонимный вход в звонки. Войдите в аккаунт VK: Настройки → Аккаунт VK</string>
+    <string name="error_vk_cookie_rejected">Сессия VK больше не действует. Войдите заново: Настройки → Аккаунт VK</string>
 </resources>

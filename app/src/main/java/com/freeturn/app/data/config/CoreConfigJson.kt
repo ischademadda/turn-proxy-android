@@ -54,6 +54,8 @@ data class CoreConfigJson(
         val autoCaptcha: Boolean = true,
         val advancedCaptcha: Boolean = false,
         val platform: String,
+        /** Web-сессия аккаунта VK ("remixsid=...; p=..."); null - анонимный вход (опускается). */
+        val cookie: String? = null,
     )
 
     @Serializable
@@ -113,6 +115,7 @@ fun ClientConfig.toCoreJson(
     carrierDns: String? = null,
     ownClientId: String = "",
     advancedCaptchaEnabled: Boolean = false,
+    vkCookie: String? = null,
 ): String {
     val dnsServers = coreDnsServers { carrierDns }
 
@@ -153,6 +156,8 @@ fun ClientConfig.toCoreJson(
                 autoCaptcha = true,
                 advancedCaptcha = advancedCaptchaEnabled && !manualCaptcha,
                 platform = CoreConfigJson.PLATFORM_MOBILE,
+                // Только для relay через VK: direct реквизиты VK не берёт.
+                cookie = vkCookie?.takeIf { it.isNotBlank() && provider != Provider.DIRECT },
             ),
             obf = CoreConfigJson.Obf(
                 profile = if (obfOn) srv.obfProfile else ObfProfile.NONE,
